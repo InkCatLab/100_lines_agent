@@ -74,7 +74,7 @@ def run_due_tasks(tg, client):
     sched = scheduler.get_scheduler()
     for task in sched.due():
         sched.mark_started(task)
-        s = Session(f"task-{task.id}", ask=scheduler.make_task_ask(task), persist=False)
+        s = Session(f"task-{task['id']}", ask=scheduler.make_task_ask(task), persist=False)
         try:
             reply = run(s, client, scheduler.task_input(task))
         except Exception as e:
